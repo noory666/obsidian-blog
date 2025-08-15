@@ -1,0 +1,12 @@
+.pagination-default {
+    display: flex;
+    gap: 10px;
+}
+
+.pagination-default li {
+    background-color: #7f1d1d;
+    color: white;
+    padding-inline: 8px;
+    padding-block: 5px;
+    border-radius: 3px;
+}

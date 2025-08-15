@@ -1,0 +1,19 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'ObsidianHost'
+# theme='obsidian-blog'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+siteTitle = "The Cerebral Vault"
+
+[taxonomies]
+category = "categories"
+
+[pagination]
+pagerSize = 3
+pagerPath = "page"

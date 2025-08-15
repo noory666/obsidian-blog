@@ -1,0 +1,59 @@
+<head>
+    <title>You Dare Wander into the Forbidden Territory </title>
+    <link rel="icon" type="image/svg+xml" href="/404.svg">
+    <link rel="stylesheet" href="/404.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nosifier&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="text-gray-400 min-h-screen flex flex-col items-center justify-center p-4">
+    <div id="mouse-trail-container" class="absolute inset-0 pointer-events-none z-50"></div>
+    <div class="creepy-background" style="background-image: url('/404bg.jpg');"></div>
+    <div class="creepy-background" style="background-image: url('/404fg.png'); opacity: 0.05; animation-delay: 5s;"></div>
+
+    <div class="text-center z-10 relative">
+        <div class="text-9xl md:text-[12rem] lg:text-[15rem] font-bold text-red-600 mb-8 font-['Nosifier'] glitch" data-text="404">404</div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-['Nosifier'] text-red-700 glitch" data-text="Realm Corrupted">Realm Corrupted, Soul Lost.</h1>
+        <p class="text-lg md:text-xl lg:text-2xl mb-8 max-w-2xl mx-auto leading-relaxed text-gray-500">The threads of reality fray, my dear. You've stepped beyond the veil, into a domain where logic dissolves and the very fabric of existence weeps. This path? It was never meant to be trodden.</p>
+        <p class="text-md md:text-lg lg:text-xl mb-10 max-w-xl mx-auto leading-relaxed text-gray-600">There is no page here, only the echoes of screams and the chilling embrace of the void. A purrfect testament to the glorious futility of seeking order in chaos.</p>
+        <a href="/" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-red-800 to-red-950 text-white font-bold rounded-xl shadow-lg hover:shadow-red-700/50 transition-all duration-300 transform hover:scale-105 border-2 border-red-700 hover:border-red-500"><i class="fas fa-hand-sparkles mr-3 text-2xl animate-pulse"></i>Flee This Desecrated Space</a>
+    </div>
+
+    <script>
+        const trailContainer = document.getElementById('mouse-trail-container');
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.classList.add('trail');
+            trail.style.left = `${e.clientX}px`;
+            trail.style.top = `${e.clientY}px`;
+            trailContainer.appendChild(trail);
+            setTimeout(() => {
+                trail.style.opacity = '1';
+                trail.style.transform = 'scale(1)';
+            }, 10);
+            trail.addEventListener('animationend', () => { trail.remove() });
+        });
+
+        function createBloodDrip() {
+            const drip = document.createElement('div');
+            drip.classList.add('blood-drip');
+            drip.style.left = `${Math.random() * 100}vw`; // Random horizontal position
+            drip.style.width = `${10 + Math.random() * 30}px`; // Random size
+            drip.style.height = drip.style.width; // Make it circular
+            document.body.appendChild(drip);
+            drip.addEventListener('animationend', () => { drip.remove() });
+        }
+        setInterval(createBloodDrip, 500 + Math.random() * 1500); // Between 0.5 and 2 seconds
+
+        const body = document.body;
+        setInterval(() => {
+            const random = Math.random();
+            if (random < 0.3) { // 30% chance to activate shake
+                body.classList.add('shake-active');
+            } else {
+                body.classList.remove('shake-active');
+            }
+        }, 500); // Check every 500ms for shake
+    </script>
+</body>

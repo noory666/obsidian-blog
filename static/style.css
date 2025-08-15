@@ -1,0 +1,20 @@
+:root {
+    --bg: #ob1529;
+    --bgSoft: #1f3050;
+    --text: #dee4eb;
+    --textSoft: #cbd2d9;
+}
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text)
+}
